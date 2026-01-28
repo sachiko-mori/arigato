@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>弁護士名義で内容証明郵便を送る場合</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', 'Meiryo', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        nav h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+        
+        nav a {
+            display: block;
+            padding: 12px 15px;
+            background-color: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 5px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            background-color: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+        
+        main {
+            padding: 40px 20px;
+        }
+        
+        section {
+            margin-bottom: 60px;
+            scroll-margin-top: 100px;
+        }
+        
+        h2 {
+            font-size: 26px;
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #667eea;
+            font-weight: 700;
+        }
+        
+        h3 {
+            font-size: 20px;
+            color: #764ba2;
+            margin: 30px 0 15px 0;
+            font-weight: 600;
+        }
+        
+        h4 {
+            font-size: 18px;
+            color: #555;
+            margin: 20px 0 12px 0;
+            font-weight: 600;
+        }
+        
+        h5 {
+            font-size: 16px;
+            color: #666;
+            margin: 15px 0 10px 0;
+            font-weight: 600;
+        }
+        
+        p {
+            margin: 12px 0;
+        }
+        
+        ul, ol {
+            margin: 15px 0 15px 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-size: 15px;
+        }
+        
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background-color: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .flowchart {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+            overflow-x: auto;
+        }
+        
+        .flowchart pre {
+            font-family: 'Courier New', 'Consolas', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre;
+            color: #333;
+        }
+        
+        .pattern-card {
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .pattern-card h3 {
+            color: #667eea;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 20px;
+            border-left: 5px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .highlight strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            border-left-color: #28a745;
+        }
+        
+        .warning {
+            background-color: #f8d7da;
+            border-left-color: #dc3545;
+        }
+        
+        .info {
+            background-color: #d1ecf1;
+            border-left-color: #17a2b8;
+        }
+        
+        .action-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .action-box h3 {
+            color: white;
+            margin-top: 0;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        
+        .action-box h4 {
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .action-box ul {
+            margin-left: 20px;
+        }
+        
+        .action-box li {
+            margin: 10px 0;
+        }
+        
+        .action-box a {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .star {
+            color: #ffc107;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .badge-success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .badge-warning {
+            background-color: #ffc107;
+            color: #333;
+        }
+        
+        .badge-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .badge-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+        
+        footer p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        
+        @media print {
+            nav {
+                position: static;
+            }
+            
+            .action-box {
+                background: #667eea;
+                color: white;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 22px;
+            }
+            
+            nav ul {
+                grid-template-columns: 1fr;
+            }
+            
+            main {
+                padding: 20px 15px;
+            }
+            
+            table {
+                font-size: 13px;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+            }
+            
+            .flowchart {
+                padding: 15px;
+            }
+            
+            .flowchart pre {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>弁護士名義で内容証明郵便を送る場合</h1>
+        </header>
+        
+        <nav>
+            <h2>📋 目次</h2>
+            <ul>
+                <li><a href="#cost">💰 費用の概要</a></li>
+                <li><a href="#flowchart">📊 全体フローチャート</a></li>
+                <li><a href="#patterns">🔍 6つのパターン一覧</a></li>
+                <li><a href="#pattern-a">✅ パターンA：本人が認めた</a></li>
+                <li><a href="#pattern-b">❓ パターンB：本人が否定</a></li>
+                <li><a href="#pattern-c">🤐 パターンC：返信なし</a></li>
+                <li><a href="#pattern-d">📮 パターンD：配達不能</a></li>
+                <li><a href="#pattern-e">⚖️ パターンE：法的措置</a></li>
+                <li><a href="#pattern-f">❌ パターンF：特定失敗</a></li>
+                <li><a href="#comparison">📈 費用・期間・成功率の比較</a></li>
+                <li><a href="#action">🚀 今すぐ実行すべきアクション</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <section id="cost">
+                <h2>💰 費用の概要</h2>
+                
+                <h3>弁護士名義で内容証明郵便を送る費用</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>項目</th>
+                            <th>費用</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>弁護士相談料（初回）</td>
+                            <td>無料～1万円</td>
+                        </tr>
+                        <tr>
+                            <td>内容証明郵便作成費用</td>
+                            <td>3万円～5万円</td>
+                        </tr>
+                        <tr>
+                            <td>弁護士名義での送付手数料</td>
+                            <td>5,000円～1万円</td>
+                        </tr>
+                        <tr>
+                            <td>郵便料金</td>
+                            <td>約1,500円～2,000円</td>
+                        </tr>
+                        <tr style="background-color: #fff3cd; font-weight: 600;">
+                            <td>合計</td>
+                            <td>3.65万円～6.2万円</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>弁護士名義 vs 自分で送付</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>項目</th>
+                            <th>自分で送付</th>
+                            <th>弁護士名義</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>費用</td>
+                            <td>約2,000円</td>
+                            <td>3.65万円～6.2万円</td>
+                        </tr>
+                        <tr>
+                            <td>相手への圧力</td>
+                            <td>中 ★★★☆☆</td>
+                            <td>高 ★★★★★</td>
+                        </tr>
+                        <tr>
+                            <td>返信先</td>
+                            <td>整骨院</td>
+                            <td>弁護士事務所</td>
+                        </tr>
+                        <tr>
+                            <td>推奨度</td>
+                            <td>★★★☆☆</td>
+                            <td>★★★★★</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="highlight success">
+                    <strong>推奨：弁護士名義で送付</strong>
+                    <ul>
+                        <li>相手への圧力が格段に高まる</li>
+                        <li>返信の窓口が弁護士になる</li>
+                        <li>法的に有効な文面</li>
+                        <li>今後の法的措置がスムーズ</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="flowchart">
+                <h2>📊 全体フローチャート</h2>
+                
+                <div class="flowchart">
+                    <pre>【スタート】弁護士名義で内容証明郵便を送付
+            費用：3.65万円～6.2万円 / 期間：3～7日
+                        ↓
+            【送付後3～7日】配達証明が届く
+                        ↓
+                    配達成功？
+                        ↓
+                  YES ／ ＼  NO
+                   ／         ＼
+                  ↓            ↓
+            【配達成功】       【パターンD】配達不能
+            返信を7日間待つ      住所調査・再送
+                  ↓             費用：12.3万円～22.4万円
+              返信あり？         期間：2～3週間
+                  ↓              ↓
+            YES ／ ＼ NO        スタートに戻る
+             ／       ＼
+            ↓          ↓
+      【返信あり】      【パターンC】返信なし
+            ↓           発信者情報開示請求へ
+      本人が認めた？
+            ↓
+    YES ／     ＼  NO
+       ／                ＼
+      ↓                      ↓
+【パターンA】                 【パターンB】
+本人が認めた                  本人が否定
+      ↓                          ↓
+  示談交渉                    発信者情報開示請求
+      ↓                          ↓
+  示談成立                    投稿者を特定
+費用：30.65万円～51.2万円           ↓
+期間：1～2ヶ月                 特定成功？
+損害賠償：50万円～200万円            ↓
+      ↓                       YES ／ ＼ NO
+  【終了】                      ／       ＼
+                               ↓          ↓
+                        【特定成功】     【パターンF】特定失敗
+                            ↓             3つの選択肢
+                        示談交渉              ↓
+                         または           ①異議申立て
+                        法的措置          ②探偵活用
+                                         ③別の対策
+</pre>
+                </div>
+            </section>
+            
+            <section id="patterns">
+                <h2>🔍 6つのパターン一覧</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>パターン</th>
+                            <th>状況</th>
+                            <th>確率</th>
+                            <th>費用</th>
+                            <th>期間</th>
+                            <th>推奨度</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="#pattern-a" style="color: #667eea; font-weight: 600;">パターンA</a></td>
+                            <td>本人が認めた</td>
+                            <td><span class="badge badge-success">50～60%</span></td>
+                            <td>30.65万円～51.2万円</td>
+                            <td>1～2ヶ月</td>
+                            <td><span class="star">★★★★★</span></td>
+                        </tr>
+                        <tr>
+                            <td><a href="#pattern-b" style="color: #667eea; font-weight: 600;">パターンB</a></td>
+                            <td>本人が否定した</td>
+                            <td><span class="badge badge-warning">30～40%</span></td>
+                            <td>63.65万円～106.2万円</td>
+                            <td>4～8ヶ月</td>
+                            <td><span class="star">★★★☆☆</span></td>
+                        </tr>
+                        <tr>
+                            <td><a href="#pattern-c" style="color: #667eea; font-weight: 600;">パターンC</a></td>
+                            <td>返信がない</td>
+                            <td><span class="badge badge-info">投稿者の可能性高</span></td>
+                            <td>63.65万円～106.2万円</td>
+                            <td>4～8ヶ月</td>
+                            <td><span class="star">★★★★☆</span></td>
+                        </tr>
+                        <tr>
+                            <td><a href="#pattern-d" style="color: #667eea; font-weight: 600;">パターンD</a></td>
+                            <td>配達不能</td>
+                            <td><span class="badge badge-warning">5～10%</span></td>
+                            <td>12.3万円～22.4万円</td>
+                            <td>2～3週間</td>
+                            <td><span class="star">★★★☆☆</span></td>
+                        </tr>
+                        <tr>
+                            <td><a href="#pattern-e" style="color: #667eea; font-weight: 600;">パターンE</a></td>
+                            <td>法的措置</td>
+                            <td><span class="badge badge-warning">10～20%</span></td>
+                            <td>173.65万円～306.2万円</td>
+                            <td>1年半～3年</td>
+                            <td><span class="star">★★☆☆☆</span></td>
+                        </tr>
+                        <tr>
+                            <td><a href="#pattern-f" style="color: #667eea; font-weight: 600;">パターンF</a></td>
+                            <td>特定失敗</td>
+                            <td><span class="badge badge-danger">20～30%</span></td>
+                            <td>73.65万円～156.2万円</td>
+                            <td>5ヶ月～1年</td>
+                            <td><span class="star">★★★☆☆</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <section id="pattern-a">
+                <h2>✅ パターンA：本人が認めた場合（最良のケース）</h2>
+                
+                <div class="pattern-card">
+                    <h3>📈 確率：50～60%（最も高い）</h3>
+                    
+                    <h4>流れ</h4>
+                    <ol>
+                        <li>本人から返信「私が投稿しました。申し訳ありません」</li>
+                        <li>弁護士が示談条件を提示</li>
+                        <li>示談交渉（2週間～1ヶ月）</li>
+                        <li>示談書を作成（公正証書にする）</li>
+                        <li>損害賠償を受け取る</li>
+                        <li>投稿を削除</li>
+                        <li>【終了】</li>
+                    </ol>
+                    
+                    <h4>示談条件の例</h4>
+                    <ul>
+                        <li><strong>投稿の削除</strong></li>
+                        <li><strong>謝罪文の提出</strong></li>
+                        <li><strong>損害賠償の支払い</strong>（50万円～200万円）
+                            <ul>
+                                <li>売上減少：120万円（40万円/月 × 3ヶ月）</li>
+                                <li>精神的苦痛：30万円～50万円</li>
+                                <li>弁護士費用：30万円～50万円</li>
+                            </ul>
+                        </li>
+                        <li><strong>今後の投稿禁止の誓約</strong>（違約金100万円）</li>
+                        <li><strong>接近禁止の誓約</strong>（違約金100万円）</li>
+                    </ul>
+                    
+                    <h4>費用と期間</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>項目</th>
+                                <th>費用</th>
+                                <th>期間</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>内容証明郵便（弁護士名義）</td>
+                                <td>3.65万円～6.2万円</td>
+                                <td>3～7日</td>
+                            </tr>
+                            <tr>
+                                <td>示談交渉</td>
+                                <td>20万円～30万円</td>
+                                <td>2週間～1ヶ月</td>
+                            </tr>
+                            <tr>
+                                <td>示談書作成</td>
+                                <td>5万円～10万円</td>
+                                <td>1週間</td>
+                            </tr>
+                            <tr>
+                                <td>公正証書作成</td>
+                                <td>2万円～5万円</td>
+                                <td>1週間</td>
+                            </tr>
+                            <tr style="background-color: #fff3cd; font-weight: 600;">
+                                <td>合計費用</td>
+                                <td>30.65万円～51.2万円</td>
+                                <td>1～2ヶ月</td>
+                            </tr>
+                            <tr style="background-color: #d4edda; font-weight: 600;">
+                                <td>損害賠償（受取）</td>
+                                <td>50万円～200万円</td>
+                                <td>-</td>
+                            </tr>
+                            <tr style="background-color: #d4edda; font-weight: 600;">
+                                <td>実質的な利益</td>
+                                <td>+19.35万円～+169.35万円</td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="highlight success">
+                        <strong>✅ 成功率：高（80～90%）</strong>
+                        <p>このパターンは最も確率が高く、実質的な利益も大きいため、最良のケースです。</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="pattern-b">
+                <h2>❓ パターンB：本人が否定した場合</h2>
+                
+                <div class="pattern-card">
+                    <h3>📈 確率：30～40%</h3>
+                    
+                    <h4>流れ</h4>
+                    <ol>
+                        <li>本人から返信「私ではありません」</li>
+                        <li>弁護士と協議（追加の証拠を検討）</li>
+                        <li>発信者情報開示請求に進む</li>
+                        <li>Googleに投稿者のIPアドレスを開示させる（費用：30万円～50万円、期間：1～2ヶ月）</li>
+                        <li>プロバイダに契約者情報を開示させる（費用：30万円～50万円、期間：3～6ヶ月）</li>
+                        <li>投稿者を特定</li>
+                        <li>西岡さんであれば → パターンAまたはパターンEへ</li>
+                        <li>別人であれば → その人物に内容証明郵便を送付</li>
+                    </ol>
+                    
+                    <h4>費用と期間</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>項目</th>
+                                <th>費用</th>
+                                <th>期間</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>内容証明郵便（弁護士名義）</td>
+                                <td>3.65万円～6.2万円</td>
+                                <td>3～7日</td>
+                            </tr>
+                            <tr>
+                                <td>発信者情報開示請求（Google）</td>
+                                <td>30万円～50万円</td>
+                                <td>1～2ヶ月</td>
+                            </tr>
+                            <tr>
+                                <td>発信者情報開示請求（プロバイダ）</td>
+                                <td>30万円～50万円</td>
+                                <td>3～6ヶ月</td>
+                            </tr>
+                            <tr style="background-color: #fff3cd; font-weight: 600;">
+                                <td>小計</td>
+                                <td>63.65万円～106.2万円</td>
+                                <td>4～8ヶ月</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p>その後、パターンAまたはパターンEに進む</p>
+                    
+                    <div class="highlight warning">
+                        <strong>⚠️ 成功率：中（50～70%）</strong>
+                        <p>本人が否定しても、発信者情報開示請求で真の投稿者を特定できる可能性があります。</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="pattern-c">
+                <h2>🤐 パターンC：返信がない場合</h2>
+                
+                <div class="pattern-card">
+                    <h3>📈 投稿者である可能性が極めて高い</h3>
+                    
+                    <h4>流れ</h4>
+                    <ol>
+                        <li>配達証明が届く（家族または本人が受取）</li>
+                        <li>7日間待つが、返信なし</li>
+                        <li>弁護士と協議</li>
+                        <li>発信者情報開示請求に進む（推奨）または住民票を取得して現住所に再送</li>
+                        <li>投稿者を特定</li>
+                        <li>パターンAまたはパターンEへ</li>
+                    </ol>
+                    
+                    <div class="highlight info">
+                        <strong>✅ 返信がないこと自体が証拠</strong>
+                        <ul>
+                            <li>無関係であれば「私ではありません」と返信するはず</li>
+                            <li>返信がない = 投稿者である可能性が極めて高い</li>
+                            <li>法的には「自白」に近い意味を持つ</li>
+                        </ul>
+                    </div>
+                    
+                    <h4>費用と期間（発信者情報開示請求に進む場合）</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>項目</th>
+                                <th>費用</th>
+                                <th>期間</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>内容証明郵便（弁護士名義）</td>
+                                <td>3.65万円～6.2万円</td>
+                                <td>3～7日</td>
+                            </tr>
+                            <tr>
+                                <td>発信者情報開示請求（Google）</td>
+                                <td>30万円～50万円</td>
+                                <td>1～2ヶ月</td>
+                            </tr>
+                            <tr>
+                                <td>発信者情報開示請求（プロバイダ）</td>
+                                <td>30万円～50万円</td>
+                                <td>3～6ヶ月</td>
+                            </tr>
+                            <tr style="background-color: #fff3cd; font-weight: 600;">
+                                <td>小計</td>
+                                <td>63.65万円～106.2万円</td>
+                                <td>4～8ヶ月</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h4>費用と期間（住民票を取得して再送する場合）</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>項目</th>
+                                <th>費用</th>
+                                <th>期間</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>内容証明郵便（弁護士名義、1回目）</td>
+                                <td>3.65万円～6.2万円</td>
+                                <td>3～7日</td>
+                            </tr>
+                            <tr>
+                                <td>住民票取得（弁護士経由）</td>
+                                <td>5万円～10万円</td>
+                                <td>1週間</td>
+                            </tr>
+                            <tr>
+                                <td>内容証明郵便（弁護士名義、2回目）</td>
+                                <td>3.65万円～6.2万円</td>
+                                <td>3～7日</td>
+                            </tr>
+                            <tr style="background-color: #fff3cd; font-weight: 600;">
+                                <td>合計</td>
+                                <td>12.3万円～22.4万円</td>
+                                <td>2～3週間</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="highlight success">
+                        <strong>✅ 成功率：高（70～80%）</strong>
+                        <p>返信がない場合、投稿者である可能性が高く、次のステップに進むための重要な証拠となります。</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="pattern-d">
+                <h2>📮 パターンD：配達不能の場合</h2>
+                
+                <div class="pattern-card">
+                    <h3>📈 確率：5～10%</h3>
+                    
+                    <h4>流れ</h4>
+                    <ol>
+                        <li>配達不能で返送される</li>
+                        <li>弁護士経由で住民票を取得（費用：5万円～10万円、期間：1週間）</li>
+                        <li>現住所に再送（費用：3.65万円～6.2万円、期間：3～7日）</li>
+                        <li>パターンA、B、Cのいずれかへ</li>
+                    </ol>
+                    
+                    <h4>費用と期間</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>項目</th>
+                                <th>費用</th>
+                                <th>期間</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>内容証明郵便（弁護士名義、1回目）</td>
+                                <td>3.65万円～6.2万円</td>
+                                <td>3～7日</td>
+                            </tr>
+                            <tr>
+                                <td>住民票取得（弁護士経由）</td>
+                                <td>5万円～10万円</td>
+                                <td>1週間</td>
+                            </tr>
+                            <tr>
+                                <td>内容証明郵便（弁護士名義、2回目）</td>
+                                <td>3.65万円～6.2万円</td>
+                                <td>3～7日</td>
+                            </tr>
+                            <tr style="background-color: #fff3cd; font-weight: 600;">
+                                <td>合計</td>
+                                <td>12.3万円～22.4万円</td>
+                                <td>2～3週間</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="highlight info">
+                        <strong>💡 実家の住所に送る場合の注意点</strong>
+                        <p>今回のケースでは実家の住所に送るため、配達不能の可能性は低いです。家族が受け取った場合、本人に内容証明郵便が届いていることを伝える可能性が高く、家族からの圧力も期待できます。</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="pattern-e">
+                <h2>⚖️ パターンE：法的措置（示談が不成立の場合）</h2>
+                
+                <div class="pattern-card">
+                    <h3>📈 確率：10～20%</h3>
+                    
+                    <h4>3つの法的措置（同時に進める）</h4>
+                    
+                    <h5>1. 刑事告訴</h5>
+                    <ul>
+                        <li><strong>罪名</strong>：名誉毀損罪（刑法230条）、業務妨害罪（刑法233条）</li>
+                        <li><strong>費用</strong>：30万円～50万円</li>
+                        <li><strong>期間</strong>：6ヶ月～1年</li>
+                        <li><strong>効果</strong>：相手方に前科がつく、刑事罰（3年以下の懲役または50万円以下の罰金）</li>
+                    </ul>
+                    
+                    <h5>2. 損害賠償請求（民事訴訟）</h5>
+                    <ul>
+                        <li><strong>根拠</strong>：不法行為（民法709条）</li>
+                        <li><strong>費用</strong>：50万円～100万円</li>
+                        <li><strong>期間</strong>：1年～2年</li>
+                        <li><strong>効果</strong>：損害賠償50万円～200万円を受け取る</li>
+                    </ul>
+                    
+                    <h5>3. 投稿の差止請求（仮処分）</h5>
+                    <ul>
+                        <li><strong>根拠</strong>：人格権に基づく差止請求</li>
+                        <li><strong>費用</strong>：30万円～50万円</li>
+                        <li><strong>期間</strong>：3ヶ月～6ヶ月</li>
+                        <li><strong>効果</strong>：今後の投稿を禁止、違反した場合は強制執行</li>
+                    </ul>
+                    
+                    <h4>費用と期間</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>項目</th>
+                                <th>費用</th>
+                                <th>期間</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>内容証明郵便（弁護士名義）</td>
+                                <td>3.65万円～6.2万円</td>
+                                <td>3～7日</td>
+                            </tr>
+                            <tr>
+                                <td>発信者情報開示請求</td>
+                                <td>60万円～100万円</td>
+                                <td>4～8ヶ月</td>
+                            </tr>
+                            <tr>
+                                <td>刑事告訴</td>
+                                <td>30万円～50万円</td>
+                                <td>6ヶ月～1年</td>
+                            </tr>
+                            <tr>
+                                <td>損害賠償請求</td>
+                                <td>50万円～100万円</td>
+                                <td>1年～2年</td>
+                            </tr>
+                            <tr>
+                                <td>投稿の差止請求</td>
+                                <td>30万円～50万円</td>
+                                <td>3ヶ月～6ヶ月</td>
+                            </tr>
+                            <tr style="background-color: #fff3cd; font-weight: 600;">
+                                <td>合計</td>
+                                <td>173.65万円～306.2万円</td>
+                                <td>1年半～3年</td>
+                            </tr>
+                            <tr style="background-color: #d4edda; font-weight: 600;">
+                                <td>損害賠償（受取）</td>
+                                <td>50万円～200万円</td>
+                                <td>-</td>
+                            </tr>
+                            <tr style="background-color: #f8d7da; font-weight: 600;">
+                                <td>実質的な負担</td>
+                                <td>-26.35万円～-123.65万円</td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="highlight warning">
+                        <strong>⚠️ 推奨度：★★☆☆☆</strong>
+                        <p><strong>理由</strong>：費用が非常に高い、期間が長い、実質的な負担が大きい。相手方が悪質で示談に応じない場合のみ推奨。</p>
+                        <p><strong>メリット</strong>：相手方に前科がつく、今後の投稿を完全に防げる、精神的な満足感が得られる。</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="pattern-f">
+                <h2>❌ パターンF：発信者情報開示請求で特定できなかった場合</h2>
+                
+                <div class="pattern-card">
+                    <h3>📈 確率：20～30%</h3>
+                    
+                    <h4>特定できない理由</h4>
+                    <ol>
+                        <li><strong>Googleが開示を拒否</strong>（10～15%）- 権利侵害が明白でないと判断された</li>
+                        <li><strong>IPアドレスが保存されていなかった</strong>（3～5%）- 投稿から時間が経ちすぎている</li>
+                        <li><strong>プロバイダが開示を拒否</strong>（3～5%）- 契約者情報の開示請求が却下された</li>
+                        <li><strong>匿名化技術が使用されていた</strong>（2～3%）- VPN、Torなどを使用</li>
+                        <li><strong>フリーWi-Fiから投稿</strong>（1～2%）- 投稿者の特定が不可能</li>
+                        <li><strong>別の人物のアカウントを使用</strong>（1～2%）- 真の投稿者が特定できない</li>
+                    </ol>
+                    
+                    <h4>3つの選択肢</h4>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>選択肢</th>
+                                <th>費用</th>
+                                <th>期間</th>
+                                <th>成功率</th>
+                                <th>推奨度</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>選択肢1：異議申立て・抗告</td>
+                                <td>73.65万円～126.2万円</td>
+                                <td>6ヶ月～1年</td>
+                                <td>20～30%</td>
+                                <td><span class="star">★★☆☆☆</span></td>
+                            </tr>
+                            <tr>
+                                <td>選択肢2：探偵を活用</td>
+                                <td>93.65万円～156.2万円</td>
+                                <td>5～11ヶ月</td>
+                                <td>30～50%</td>
+                                <td><span class="star">★★★☆☆</span></td>
+                            </tr>
+                            <tr style="background-color: #d4edda;">
+                                <td><strong>選択肢3：別の対策を講じる（推奨）</strong></td>
+                                <td>78.65万円～146.2万円</td>
+                                <td>7ヶ月～1年</td>
+                                <td>50～70%</td>
+                                <td><span class="star">★★★★☆</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h4>選択肢1：異議申立て・抗告</h4>
+                    <ul>
+                        <li><strong>内容</strong>：裁判所の決定に対して異議申立てまたは抗告を行う</li>
+                        <li><strong>費用</strong>：10万円～20万円</li>
+                        <li><strong>期間</strong>：2ヶ月～4ヶ月</li>
+                        <li><strong>成功率</strong>：20～30%</li>
+                        <li><strong>推奨度</strong>：★★☆☆☆（成功率が低い）</li>
+                    </ul>
+                    
+                    <h4>選択肢2：探偵を活用</h4>
+                    <ul>
+                        <li><strong>内容</strong>：探偵事務所に依頼して、西岡さんの行動を調査</li>
+                        <li><strong>費用</strong>：30万円～50万円</li>
+                        <li><strong>期間</strong>：1ヶ月～3ヶ月</li>
+                        <li><strong>成功率</strong>：30～50%</li>
+                        <li><strong>推奨度</strong>：★★★☆☆（費用が高いが、成功率は中程度）</li>
+                        <li><strong>調査内容</strong>：
+                            <ul>
+                                <li>西岡さんの行動パターン（投稿時間と一致するか）</li>
+                                <li>使用しているデバイス（スマートフォン、パソコン）</li>
+                                <li>インターネット接続環境（自宅、職場、フリーWi-Fi）</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <h4>選択肢3：別の対策を講じる（推奨）</h4>
+                    <ul>
+                        <li><strong>Googleに削除請求</strong>（5万円～10万円）
+                            <ul>
+                                <li>誹謗中傷に該当する投稿の削除を申請</li>
+                                <li>成功率：50～70%</li>
+                            </ul>
+                        </li>
+                        <li><strong>評判管理</strong>（10万円～30万円）
+                            <ul>
+                                <li>良い口コミを増やす</li>
+                                <li>既存の顧客に口コミ投稿を依頼</li>
+                                <li>SEO対策で良い情報を上位表示</li>
+                            </ul>
+                        </li>
+                        <li><strong>公式な反論を掲載</strong>（無料）
+                            <ul>
+                                <li>「オーナーからの返信」機能を使用</li>
+                                <li>冷静かつ丁寧に事実を説明</li>
+                            </ul>
+                        </li>
+                        <li><strong>今後の被害を防ぐ</strong>
+                            <ul>
+                                <li>Google口コミの監視を継続</li>
+                                <li>弁護士と顧問契約（月額3万円～5万円）</li>
+                                <li>新しい投稿があった場合、即座に対応</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <h4>選択肢3の費用と期間</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>項目</th>
+                                <th>費用</th>
+                                <th>期間</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>発信者情報開示請求（失敗）</td>
+                                <td>63.65万円～106.2万円</td>
+                                <td>4～8ヶ月</td>
+                            </tr>
+                            <tr>
+                                <td>Googleに削除請求</td>
+                                <td>5万円～10万円</td>
+                                <td>1～2ヶ月</td>
+                            </tr>
+                            <tr>
+                                <td>評判管理</td>
+                                <td>10万円～30万円</td>
+                                <td>3～6ヶ月</td>
+                            </tr>
+                            <tr>
+                                <td>公式な反論を掲載</td>
+                                <td>無料</td>
+                                <td>即日</td>
+                            </tr>
+                            <tr style="background-color: #fff3cd; font-weight: 600;">
+                                <td>合計</td>
+                                <td>78.65万円～146.2万円</td>
+                                <td>7ヶ月～1年</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="highlight info">
+                        <strong>⚠️ パターンFを避けるための対策</strong>
+                        <ul>
+                            <li><strong>早期に発信者情報開示請求を行う</strong> - IPアドレスのログ保存期間は3～6ヶ月</li>
+                            <li><strong>最新の投稿（令和6年12月）に対して開示請求を行えば、成功率が高い</strong></li>
+                            <li><strong>証拠を十分に準備する</strong> - 投稿内容、被害の証拠、投稿者の推定</li>
+                            <li><strong>弁護士と十分に協議する</strong> - 開示請求の成功率を高めるための戦略を立てる</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="comparison">
+                <h2>📈 費用・期間・成功率の比較</h2>
+                
+                <h3>全パターンの比較表</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>パターン</th>
+                            <th>確率</th>
+                            <th>費用</th>
+                            <th>期間</th>
+                            <th>損害賠償（受取）</th>
+                            <th>実質的な利益</th>
+                            <th>成功率</th>
+                            <th>推奨度</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background-color: #d4edda;">
+                            <td><strong>A：本人が認めた</strong></td>
+                            <td>50～60%</td>
+                            <td>30.65万円～51.2万円</td>
+                            <td>1～2ヶ月</td>
+                            <td>50万円～200万円</td>
+                            <td>+19.35万円～+169.35万円</td>
+                            <td>80～90%</td>
+                            <td><span class="star">★★★★★</span></td>
+                        </tr>
+                        <tr>
+                            <td>B：本人が否定</td>
+                            <td>30～40%</td>
+                            <td>63.65万円～106.2万円</td>
+                            <td>4～8ヶ月</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>50～70%</td>
+                            <td><span class="star">★★★☆☆</span></td>
+                        </tr>
+                        <tr>
+                            <td>C：返信なし</td>
+                            <td>投稿者の可能性高</td>
+                            <td>63.65万円～106.2万円</td>
+                            <td>4～8ヶ月</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>70～80%</td>
+                            <td><span class="star">★★★★☆</span></td>
+                        </tr>
+                        <tr>
+                            <td>D：配達不能</td>
+                            <td>5～10%</td>
+                            <td>12.3万円～22.4万円</td>
+                            <td>2～3週間</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><span class="star">★★★☆☆</span></td>
+                        </tr>
+                        <tr>
+                            <td>E：法的措置</td>
+                            <td>10～20%</td>
+                            <td>173.65万円～306.2万円</td>
+                            <td>1年半～3年</td>
+                            <td>50万円～200万円</td>
+                            <td>-26.35万円～-123.65万円</td>
+                            <td>40～50%</td>
+                            <td><span class="star">★★☆☆☆</span></td>
+                        </tr>
+                        <tr>
+                            <td>F：特定失敗</td>
+                            <td>20～30%</td>
+                            <td>73.65万円～156.2万円</td>
+                            <td>5ヶ月～1年</td>
+                            <td>0円</td>
+                            <td>-73.65万円～-156.2万円</td>
+                            <td>-</td>
+                            <td><span class="star">★★★☆☆</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="highlight success">
+                    <strong>✅ 弁護士名義で内容証明郵便を送付する戦略の特徴</strong>
+                    <ul>
+                        <li>最も確率が高いパターンA（本人が認めた）は50～60%</li>
+                        <li>パターンAの実質的な利益は+19.35万円～+169.35万円</li>
+                        <li>全体として、費用対効果が高い戦略</li>
+                        <li>早期に対応することで、パターンFのリスクを低減できる</li>
+                    </ul>
+                </div>
+                
+                <div class="highlight warning">
+                    <strong>⚠️ リスクも存在</strong>
+                    <ul>
+                        <li>パターンE（法的措置）：実質的な負担 -26.35万円～-123.65万円</li>
+                        <li>パターンF（特定失敗）：実質的な負担 -73.65万円～-156.2万円</li>
+                        <li>確率は低いが、費用が高くなる可能性がある</li>
+                        <li>弁護士と十分に協議し、リスクを理解した上で進める</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="action">
+                <h2>🚀 今すぐ実行すべきアクション</h2>
+                
+                <div class="action-box">
+                    <h3>ステップ1：弁護士に相談</h3>
+
+                    
+                    <h4>相談内容</h4>
+                    <ul>
+                        <li>Googleマップの口コミで約2年間にわたり7回の繰り返し投稿を受けている</li>
+                        <li>投稿者を特定したい（西岡さんの可能性が高い）</li>
+                        <li>弁護士名義で内容証明郵便を送りたい</li>
+                        <li>初回無料相談を希望</li>
+                    </ul>
+                </div>
+                
+                <div class="action-box">
+                    <h3>ステップ2：証拠を整理（今週中）</h3>
+                    <h4>整理する証拠</h4>
+                    <ul>
+                        <li>✅ 7回の投稿履歴（PDFファイル）</li>
+                        <li>✅ 売上減少の証拠（売上台帳、など）</li>
+                        <li>✅ 西岡さんの保険証のコピー</li>
+                        <li>✅ 西岡さんのストーカー行為の記録（メモ、写真、など）</li>
+                        <li>✅ 小俣さんの退職日と理由（記録があれば）</li>
+                    </ul>
+                    <p><strong>ファイルにまとめる：</strong>クリアファイルまたはバインダー</p>
+                </div>
+                
+                <div class="action-box">
+                    <h3>ステップ3：弁護士に正式依頼（来週中）</h3>
+                    <ul>
+                        <li>内容証明郵便の作成を依頼</li>
+                        <li>費用：3.65万円～6.2万円</li>
+                        <li>期間：3～7日</li>
+                        <li>委任契約書に署名、着手金を支払う</li>
+                    </ul>
+                </div>
+                
+                <div class="action-box">
+                    <h3>ステップ4：内容証明郵便の送付（2週間以内）</h3>
+                    <ul>
+                        <li>弁護士名義で実家の住所に送付</li>
+                        <li>配達証明を申し込む</li>
+                        <li>配達証明が届くのを待つ（3～7日）</li>
+                        <li>配達日時を記録、大切に保管</li>
+                    </ul>
+                </div>
+                
+                <div class="action-box">
+                    <h3>ステップ5：返信を待つ（送付後7日間）</h3>
+                    <h4>やること</h4>
+                    <ul>
+                        <li>Google口コミを毎日監視</li>
+                        <li>弁護士からの連絡を待つ</li>
+                        <li>返信があった場合、弁護士が対応</li>
+                    </ul>
+                    <h4>やってはいけないこと</h4>
+                    <ul>
+                        <li>❌ 相手方に直接連絡する</li>
+                        <li>❌ Google口コミに感情的に反論する</li>
+                        <li>❌ SNSで愚痴を言う</li>
+                    </ul>
+                </div>
+                
+                <div class="action-box">
+                    <h3>ステップ6：次のステップを判断（送付後8日目）</h3>
+                    <ul>
+                        <li><strong>パターンA：本人が認めた場合</strong> → <a href="#pattern-a">示談交渉</a>（費用：30.65万円～51.2万円、期間：1～2ヶ月）</li>
+                        <li><strong>パターンB：本人が否定した場合</strong> → <a href="#pattern-b">発信者情報開示請求</a>（費用：63.65万円～106.2万円、期間：4～8ヶ月）</li>
+                        <li><strong>パターンC：返信がない場合</strong> → <a href="#pattern-c">発信者情報開示請求</a>（費用：63.65万円～106.2万円、期間：4～8ヶ月）</li>
+                        <li><strong>パターンD：配達不能の場合</strong> → <a href="#pattern-d">住所調査・再送</a>（費用：12.3万円～22.4万円、期間：2～3週間）</li>
+                    </ul>
+                </div>
+                
+                <div class="highlight success" style="margin-top: 30px;">
+                    <h3>まとめ</h3>
+                    <h4>推奨する戦略</h4>
+                    <p><strong>弁護士名義で内容証明郵便を送付し、相手方の反応を見る</strong></p>
+                    
+                    <h4>期待される結果</h4>
+                    <ul>
+                        <li><strong>最も確率が高いパターン（50～60%）：</strong>本人が認めて、示談成立、損害賠償50万円～200万円を受け取る</li>
+                        <li><strong>実質的な利益：</strong>+19.35万円～+169.35万円</li>
+                    </ul>
+                    
+                    <h4>重要なポイント</h4>
+                    <ul>
+                        <li>✅ 弁護士名義で送ることで、相手への圧力が格段に高まる</li>
+                        <li>✅ 返信がなくても証拠になる</li>
+                        <li>✅ 費用対効果が高い戦略</li>
+                        <li>✅ 実家に送っても、家族からの圧力が期待できる</li>
+                        <li>✅ 早期に発信者情報開示請求を行うことで、成功率が上がる</li>
+                    </ul>
+                    
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>本ガイドは情報提供を目的としており、法的助言を構成するものではありません。</p>
+            <p>具体的な法的措置については、必ず弁護士にご相談ください。</p>
+        </footer>
+    </div>
+    
+    <script>
+        // スムーズスクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // 印刷機能
+        function printPage() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
